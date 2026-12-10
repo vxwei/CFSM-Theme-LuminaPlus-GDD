@@ -50,7 +50,7 @@ import type {
   TrafficTrendSample,
 } from "@/types/cfsm";
 import type { ByteRateDisplay } from "@/utils/format";
-import type { TrafficDisplay } from "@/utils/traffic";
+import { formatRemainingReset, type TrafficDisplay } from "@/utils/traffic";
 
 const TRAFFIC_DOT_COUNT = 16;
 
@@ -626,7 +626,7 @@ function CompactTrafficBar({
             </span>
             <div className="compact-node-gauge-track" aria-hidden />
             <span className="compact-node-traffic-uptime">{uptimeLabel}</span>
-            <span className="compact-node-traffic-value">{traffic.detail}{traffic.resetDaysLabel ? ` · ${traffic.resetDaysLabel}` : ""}</span>
+            <span className="compact-node-traffic-value">{formatRemainingReset(traffic.remainingLabel, traffic.resetDaysLabel)}</span>
           </>
         ) : (
           <>
@@ -635,7 +635,7 @@ function CompactTrafficBar({
                 <Database size={12} strokeWidth={2.1} />
                 <span>流量</span>
               </span>
-              <span className="compact-node-traffic-value">{traffic.detail}{traffic.resetDaysLabel ? ` · ${traffic.resetDaysLabel}` : ""}</span>
+              <span className="compact-node-traffic-value">{formatRemainingReset(traffic.remainingLabel, traffic.resetDaysLabel)}</span>
             </div>
             <div className="compact-node-gauge-track" aria-hidden />
           </>

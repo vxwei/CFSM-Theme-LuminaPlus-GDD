@@ -6,7 +6,7 @@ import {
   formatBytes,
   formatUptimeDays,
 } from "@/utils/format";
-import { resolveTrafficReset, resolveTrafficUsage } from "@/utils/traffic";
+import { formatRemainingReset, resolveTrafficReset, resolveTrafficUsage } from "@/utils/traffic";
 import { InstancePanel } from "./InstancePanel";
 
 // Intl.DateTimeFormat 构造开销大，复用一个实例，别每次 metrics 更新都重建
@@ -122,7 +122,10 @@ export function InstanceDetails({
                     />
                   </div>
                   <span className="instance-info-note">
-                    {`${formatBytes(trafficUsage.used)} / ${formatBytes(meta.traffic_limit)}${trafficResetDaysLabel ? ` · ${trafficResetDaysLabel}` : ""}`}
+                    {formatRemainingReset(
+                      trafficUsage.unlimited ? "∞" : formatBytes(trafficUsage.remaining),
+                      trafficResetDaysLabel,
+                    )}
                   </span>
                 </>
               )}

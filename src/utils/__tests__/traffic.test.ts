@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTrafficUsed, resolveTrafficReset, resolveTrafficUsage, trafficTypeLabel } from "@/utils/traffic";
+import { computeTrafficUsed, formatRemainingReset, resolveTrafficReset, resolveTrafficUsage, trafficTypeLabel } from "@/utils/traffic";
 
 describe("computeTrafficUsed", () => {
   it("reduces up/down per type", () => {
@@ -133,5 +133,19 @@ describe("resolveTrafficReset", () => {
         daysLabel: "",
       });
     }
+  });
+});
+
+describe("formatRemainingReset", () => {
+  it("writes remaining + days the way every view shows it", () => {
+    expect(formatRemainingReset("410 GB", "26 天")).toBe("剩余 410 GB · 26 天");
+  });
+
+  it("drops the days part when there is no reset day", () => {
+    expect(formatRemainingReset("410 GB", "")).toBe("剩余 410 GB");
+  });
+
+  it("keeps the unlimited marker", () => {
+    expect(formatRemainingReset("∞", "26 天")).toBe("剩余 ∞ · 26 天");
   });
 });

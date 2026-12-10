@@ -9,6 +9,7 @@ import { useNodeCardModel } from "@/hooks/useNodeCardModel";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useMetricColorsVersion } from "@/hooks/useMetricColors";
 import { formatBytes } from "@/utils/format";
+import { formatRemainingReset } from "@/utils/traffic";
 import { speedRateColor } from "@/utils/metricTone";
 import { CanvasStrip, fillRoundedRect, safeCanvasColor } from "./CanvasStrip";
 import { LatencyBars } from "./LatencyBars";
@@ -371,7 +372,7 @@ const NodeRow = memo(function NodeRow({ uuid }: { uuid: string }) {
           <StackLine icon={<ArrowDown size={11} strokeWidth={2.1} />} value={formatBytes(node.trafficDownMonthly)} />
         </div>
         <span className="node-list-traffic-quota" style={{ color: traffic.color }}>
-          {usedPct}
+          {formatRemainingReset(traffic.remainingLabel, traffic.resetDaysLabel)}
         </span>
       </div>
 

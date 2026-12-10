@@ -117,3 +117,11 @@ export function resolveTrafficReset(
   const daysLeft = Math.ceil((next.getTime() - now.getTime()) / MS_PER_DAY);
   return { nextReset: next, daysLeft, label: `剩余 ${daysLeft} 天`, daysLabel: `${daysLeft} 天` };
 }
+
+/**
+ * 流量剩余 + 重置倒计时的一行文案，如“剩余 410 GB · 26 天”；无重置日时只写“剩余 410 GB”。
+ * 大卡左列、紧凑卡、列表、详情页共用这套文案（迷你卡不显示倒计时）。
+ */
+export function formatRemainingReset(remainingLabel: string, resetDaysLabel: string): string {
+  return `剩余 ${remainingLabel}${resetDaysLabel ? ` · ${resetDaysLabel}` : ""}`;
+}
