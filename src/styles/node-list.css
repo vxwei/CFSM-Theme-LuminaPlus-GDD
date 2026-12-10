@@ -295,9 +295,20 @@
 
 .node-list-traffic-quota {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 12px;
   font-weight: 720;
   letter-spacing: 0.02em;
+}
+
+/* 配额两行：上面剩余量、下面天数；“剩余”两个字竖着居中放在两行左边。 */
+.node-list-traffic-quota-lines {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* ── 响应式收窄:桌面变窄时按优先级隐藏 网络 → 负载,并同步收缩列模板(否则空轨道错位)。 ── */

@@ -398,8 +398,10 @@ const NodeTrafficQuota = memo(function NodeTrafficQuota({
         <span className="traffic-quota-label">
           <Database size={13} strokeWidth={2} />
           <span>剩余</span>
-          <strong className="traffic-quota-remain">{remainingLabel}</strong>
-          {resetDaysLabel ? ` · ${resetDaysLabel}` : ""}
+          <strong className="traffic-quota-remain">
+            {remainingLabel}
+            {resetDaysLabel ? ` · ${resetDaysLabel}` : ""}
+          </strong>
         </span>
         <span className="traffic-quota-usage">{detail}</span>
       </div>
