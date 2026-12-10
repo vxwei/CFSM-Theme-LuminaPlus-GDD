@@ -81,10 +81,12 @@ describe("resolveTrafficReset", () => {
     expect(resolveTrafficReset(22, now)).toMatchObject({
       daysLeft: 12,
       label: "剩余 12 天",
+      daysLabel: "12 天",
     });
     expect(resolveTrafficReset(17, now)).toMatchObject({
       daysLeft: 7,
       label: "剩余 7 天",
+      daysLabel: "7 天",
     });
     expect(resolveTrafficReset(22, now).nextReset?.toISOString()).toBe(
       "2026-12-22T00:00:00.000Z",
@@ -94,7 +96,7 @@ describe("resolveTrafficReset", () => {
   it("is 1 day on reset day before the 08:00 Beijing flip", () => {
     expect(
       resolveTrafficReset(22, new Date("2026-12-21T23:00:00Z")),
-    ).toMatchObject({ daysLeft: 1, label: "剩余 1 天" });
+    ).toMatchObject({ daysLeft: 1, label: "剩余 1 天", daysLabel: "1 天" });
   });
 
   it("rolls to next month once the reset moment has passed", () => {
@@ -128,6 +130,7 @@ describe("resolveTrafficReset", () => {
         nextReset: null,
         daysLeft: null,
         label: "",
+        daysLabel: "",
       });
     }
   });

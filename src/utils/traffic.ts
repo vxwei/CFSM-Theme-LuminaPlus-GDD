@@ -5,8 +5,11 @@ export interface TrafficDisplay {
   remainingLabel: string;
   detail: string;
   typeLabel: string;
-  /** 流量重置倒计时文案，如“剩余 12 天”；无重置日时为空串 */
+  /** 流量重置倒计时文案，如“剩余 12 天”；无重置日时为空串（悬停提示用） */
   resetLabel: string;
+  /** 倒计时天数简写，如“26 天”；无重置日时为空串（卡片行与详情页可见文案用，
+      单位本身已说明是天数，不再重复“剩余”） */
+  resetDaysLabel: string;
 }
 
 function nonNegative(value: number): number {
@@ -83,6 +86,8 @@ export interface TrafficReset {
   daysLeft: number | null;
   /** 显示文案，如“剩余 12 天”；无重置日时为空串 */
   label: string;
+  /** 天数简写，如“26 天”；无重置日时为空串 */
+  daysLabel: string;
 }
 
 const MS_PER_DAY = 86_400_000;
@@ -97,7 +102,7 @@ export function resolveTrafficReset(
   resetDay: number | null | undefined,
   now: Date = new Date(),
 ): TrafficReset {
-  const empty: TrafficReset = { nextReset: null, daysLeft: null, label: "" };
+  const empty: TrafficReset = { nextReset: null, daysLeft: null, label: "", daysLabel: "" };
   const day = Math.floor(Number(resetDay) || 0);
   if (day < 1 || day > 31) return empty;
   const daysInMonth = (year: number, month: number): number =>
@@ -110,5 +115,5 @@ export function resolveTrafficReset(
     next = new Date(Date.UTC(year, nextMonth, Math.min(day, daysInMonth(year, nextMonth))));
   }
   const daysLeft = Math.ceil((next.getTime() - now.getTime()) / MS_PER_DAY);
-  return { nextReset: next, daysLeft, label: `剩余 ${daysLeft} 天` };
+  return { nextReset: next, daysLeft, label: `剩余 ${daysLeft} 天`, daysLabel: `${daysLeft} 天` };
 }

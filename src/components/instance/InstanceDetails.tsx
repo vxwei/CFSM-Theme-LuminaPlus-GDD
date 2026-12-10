@@ -45,7 +45,7 @@ export function InstanceDetails({
     meta.traffic_limit,
   );
   // 流量重置倒计时：和首页卡片同一口径（每月 reset_day 的 UTC 00:00 清零）。
-  const trafficResetLabel = resolveTrafficReset(meta.traffic_reset_day).label;
+  const trafficResetDaysLabel = resolveTrafficReset(meta.traffic_reset_day).daysLabel;
   const lastUpdated =
     metrics.updatedAt > 0 ? TIME_FORMATTER.format(metrics.updatedAt) : "—";
   const trimmedName = meta.name?.trim();
@@ -122,7 +122,7 @@ export function InstanceDetails({
                     />
                   </div>
                   <span className="instance-info-note">
-                    {`${formatBytes(trafficUsage.used)} / ${formatBytes(meta.traffic_limit)}${trafficResetLabel ? ` · ${trafficResetLabel}` : ""}`}
+                    {`${formatBytes(trafficUsage.used)} / ${formatBytes(meta.traffic_limit)}${trafficResetDaysLabel ? ` · ${trafficResetDaysLabel}` : ""}`}
                   </span>
                 </>
               )}

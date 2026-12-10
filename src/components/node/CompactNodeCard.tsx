@@ -626,7 +626,7 @@ function CompactTrafficBar({
             </span>
             <div className="compact-node-gauge-track" aria-hidden />
             <span className="compact-node-traffic-uptime">{uptimeLabel}</span>
-            <span className="compact-node-traffic-value">{traffic.detail}{traffic.resetLabel ? ` · ${traffic.resetLabel}` : ""}</span>
+            <span className="compact-node-traffic-value">{traffic.detail}{traffic.resetDaysLabel ? ` · ${traffic.resetDaysLabel}` : ""}</span>
           </>
         ) : (
           <>
@@ -635,7 +635,7 @@ function CompactTrafficBar({
                 <Database size={12} strokeWidth={2.1} />
                 <span>流量</span>
               </span>
-              <span className="compact-node-traffic-value">{traffic.detail}{traffic.resetLabel ? ` · ${traffic.resetLabel}` : ""}</span>
+              <span className="compact-node-traffic-value">{traffic.detail}{traffic.resetDaysLabel ? ` · ${traffic.resetDaysLabel}` : ""}</span>
             </div>
             <div className="compact-node-gauge-track" aria-hidden />
           </>

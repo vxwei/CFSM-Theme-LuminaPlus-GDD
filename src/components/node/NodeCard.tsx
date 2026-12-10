@@ -137,6 +137,7 @@ export const NodeCard = memo(function NodeCard({
             detail={traffic.detail}
             typeLabel={traffic.typeLabel}
             resetLabel={traffic.resetLabel}
+            resetDaysLabel={traffic.resetDaysLabel}
           />
 
           {showConnections && (
@@ -379,12 +380,14 @@ const NodeTrafficQuota = memo(function NodeTrafficQuota({
   detail,
   typeLabel,
   resetLabel,
+  resetDaysLabel,
 }: {
   litCount: number;
   remainingLabel: string;
   detail: string;
   typeLabel: string;
   resetLabel: string;
+  resetDaysLabel: string;
 }) {
   return (
     <div
@@ -394,10 +397,11 @@ const NodeTrafficQuota = memo(function NodeTrafficQuota({
       <div className="traffic-quota-head">
         <span className="traffic-quota-label">
           <Database size={13} strokeWidth={2} />
-          <span>剩余流量</span>
+          <span>剩余</span>
           <strong className="traffic-quota-remain">{remainingLabel}</strong>
+          {resetDaysLabel ? ` · ${resetDaysLabel}` : ""}
         </span>
-        <span className="traffic-quota-usage">{detail}{resetLabel ? ` · ${resetLabel}` : ""}</span>
+        <span className="traffic-quota-usage">{detail}</span>
       </div>
       <div className="traffic-quota-track" aria-hidden>
         {TRAFFIC_QUOTA_SEGMENT_COLORS.map((color, i) => {

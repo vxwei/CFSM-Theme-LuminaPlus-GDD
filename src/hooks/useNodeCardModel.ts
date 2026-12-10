@@ -257,6 +257,7 @@ export function useNodeCardModel(
     const trafficColor = trafficUsage.unlimited
       ? "var(--status-success)"
       : trafficUsageColor(trafficUsage.fraction);
+    const trafficReset = resolveTrafficReset(meta.traffic_reset_day);
     const traffic: TrafficDisplay = {
       fraction: trafficUsage.fraction,
       color: trafficColor,
@@ -265,7 +266,8 @@ export function useNodeCardModel(
       typeLabel: trafficTypeLabel(meta.traffic_limit_type),
       // 流量重置倒计时：reset_day 已在 meta 里（后端 reset_day），这里一次性算好，
       // 大卡/紧凑卡/列表共用；迷你卡不显示。
-      resetLabel: resolveTrafficReset(meta.traffic_reset_day).label,
+      resetLabel: trafficReset.label,
+      resetDaysLabel: trafficReset.daysLabel,
     };
 
     return {
