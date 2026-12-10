@@ -20,6 +20,9 @@
 }
 
 .site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--text-secondary);
   font-weight: 600;
   text-decoration: none;
@@ -27,6 +30,10 @@
   transition:
     color 140ms ease,
     border-color 140ms ease;
+}
+
+.site-footer-github {
+  flex: none;
 }
 
 .site-footer-link:hover,

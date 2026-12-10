@@ -3,6 +3,12 @@
 每个版本的第一行会被 CI 取出来，作为产物提交的说明 —— 也就是主题商店里显示的更新日志。
 发新版时先改 `package.json` 的 `version`，再在这里加一段。
 
+## v1.2.34
+
+页脚两个仓库链接前面加 GitHub 图标
+
+- “Powered by CFSM-GDD”和“Theme by LuminaPlus-GDD”两个链接前面各加一个 GitHub 图标（12px，跟随链接文字颜色）。
+
 ## v1.2.33
 
 流量“剩余 X · N 天”统一到所有视图，详情页打不开已修复
