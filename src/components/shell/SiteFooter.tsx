@@ -5,7 +5,8 @@ import { formatVersionLabel } from "@/utils/versionCompare";
 /**
  * 站点底部署名：后端项目 + 本主题，各带 GitHub 链接。
  *
- * 由后端作者提出，两条都放到每一页的最下面。链接写死在这里而不是走后台配置：这是「这套面板由什么构成」
+ * 后端链接指向站长自己的定制版仓库 vxwei/CFSM-GDD（2026-12-10 由上游原版改过来），
+ * 两条都放到每一页的最下面。链接写死在这里而不是走后台配置：这是「这套面板由什么构成」
  * 的事实，不是站长可配置的展示项。
  *
  * 版本号不直接显示，鼠标放到名字上才在上方弹出（站长要页脚保持干净）。有新版本时名字后面跟一个「新版 vX」
@@ -13,7 +14,10 @@ import { formatVersionLabel } from "@/utils/versionCompare";
  * 快捷栏上的小点做过又撤掉了，站长不要。
  */
 
-const BACKEND_REPO_URL = "https://github.com/huilang-me/CF-Server-Monitor";
+const BACKEND_REPO_URL = "https://github.com/vxwei/CFSM-GDD";
+// 后端新版检测读的是上游 version.json（后端 src/utils/version.js），所以「新版」
+// 标签仍链上游原版；名字链接链站长自己的定制版仓库。
+const BACKEND_UPSTREAM_URL = "https://github.com/huilang-me/CF-Server-Monitor";
 const THEME_REPO_URL = "https://github.com/vxwei/CFSM-Theme-LuminaPlus-GDD";
 const THEME_CHANGELOG_URL = `${THEME_REPO_URL}/blob/main/CHANGELOG.md`;
 
@@ -24,10 +28,10 @@ export function SiteFooter() {
       <span className="site-footer-item">
         Powered by{" "}
         <FooterLink href={BACKEND_REPO_URL} hint={versionHint(backend.current)}>
-          CF-Server-Monitor
+          CFSM-GDD
         </FooterLink>
         {backend.update && (
-          <UpdateBadge href={BACKEND_REPO_URL} current={backend.current} update={backend.update} />
+          <UpdateBadge href={BACKEND_UPSTREAM_URL} current={backend.current} update={backend.update} />
         )}
       </span>
       <span className="site-footer-sep" aria-hidden>
