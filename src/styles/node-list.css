@@ -303,10 +303,11 @@
   letter-spacing: 0.02em;
 }
 
-/* 配额两行：上面剩余量、下面天数；“剩余”两个字竖着居中放在两行左边。 */
+/* 配额两行：上面剩余量、下面天数，窄的那行在宽的那行下面居中；“剩余”两个字竖着居中放在两行左边。 */
 .node-list-traffic-quota-lines {
   display: flex;
   flex-direction: column;
+  align-items: center;
   line-height: 1.35;
   white-space: nowrap;
 }
