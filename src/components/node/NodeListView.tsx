@@ -363,7 +363,7 @@ const NodeRow = memo(function NodeRow({ uuid }: { uuid: string }) {
 
       <div
         className="node-list-cell col-traffic"
-        title={`本期流量 · 剩余 ${traffic.remainingLabel} · ${traffic.detail}`}
+        title={`本期流量 · 剩余 ${traffic.remainingLabel} · ${traffic.detail}${traffic.resetLabel ? ` · ${traffic.resetLabel}` : ""}`}
       >
         {/* 本计费周期的上下行（按重置日清零），和右边的用量百分比同一口径。 */}
         <div className="node-list-traffic-rows">

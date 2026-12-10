@@ -6,7 +6,7 @@ import {
   formatBytes,
   formatUptimeDays,
 } from "@/utils/format";
-import { resolveTrafficUsage } from "@/utils/traffic";
+import { resolveTrafficReset, resolveTrafficUsage } from "@/utils/traffic";
 import { InstancePanel } from "./InstancePanel";
 
 // Intl.DateTimeFormat 构造开销大，复用一个实例，别每次 metrics 更新都重建
@@ -44,6 +44,8 @@ export function InstanceDetails({
     metrics.trafficDownMonthly,
     meta.traffic_limit,
   );
+  // 流量重置倒计时：和首页卡片同一口径（每月 reset_day 的 UTC 00:00 清零）。
+  const trafficResetLabel = resolveTrafficReset(meta.traffic_reset_day).label;
   const lastUpdated =
     metrics.updatedAt > 0 ? TIME_FORMATTER.format(metrics.updatedAt) : "—";
   const trimmedName = meta.name?.trim();
@@ -120,7 +122,7 @@ export function InstanceDetails({
                     />
                   </div>
                   <span className="instance-info-note">
-                    {`${formatBytes(trafficUsage.used)} / ${formatBytes(meta.traffic_limit)}`}
+                    {`${formatBytes(trafficUsage.used)} / ${formatBytes(meta.traffic_limit)}${trafficResetLabel ? ` · ${trafficResetLabel}` : ""}`}
                   </span>
                 </>
               )}

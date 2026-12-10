@@ -29,7 +29,7 @@ import {
   lossHeatColor,
   trafficUsageColor,
 } from "@/utils/metricTone";
-import { resolveTrafficUsage, trafficTypeLabel, type TrafficDisplay } from "@/utils/traffic";
+import { resolveTrafficReset, resolveTrafficUsage, trafficTypeLabel, type TrafficDisplay } from "@/utils/traffic";
 import { resolveOsInfo } from "@/components/ui/OsLogo";
 import {
   hasHomepagePingTaskBinding,
@@ -263,6 +263,9 @@ export function useNodeCardModel(
       remainingLabel: trafficUsage.unlimited ? "∞" : formatBytes(trafficUsage.remaining),
       detail: `${trafficUsedLabel} / ${trafficLimitLabel}`,
       typeLabel: trafficTypeLabel(meta.traffic_limit_type),
+      // 流量重置倒计时：reset_day 已在 meta 里（后端 reset_day），这里一次性算好，
+      // 大卡/紧凑卡/列表共用；迷你卡不显示。
+      resetLabel: resolveTrafficReset(meta.traffic_reset_day).label,
     };
 
     return {

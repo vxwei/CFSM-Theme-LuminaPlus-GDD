@@ -136,6 +136,7 @@ export const NodeCard = memo(function NodeCard({
             remainingLabel={traffic.remainingLabel}
             detail={traffic.detail}
             typeLabel={traffic.typeLabel}
+            resetLabel={traffic.resetLabel}
           />
 
           {showConnections && (
@@ -377,16 +378,18 @@ const NodeTrafficQuota = memo(function NodeTrafficQuota({
   remainingLabel,
   detail,
   typeLabel,
+  resetLabel,
 }: {
   litCount: number;
   remainingLabel: string;
   detail: string;
   typeLabel: string;
+  resetLabel: string;
 }) {
   return (
     <div
       className="card-metric-section traffic-quota"
-      title={`流量阈值 · ${typeLabel}`}
+      title={`流量阈值 · ${typeLabel}${resetLabel ? ` · ${resetLabel}` : ""}`}
     >
       <div className="traffic-quota-head">
         <span className="traffic-quota-label">
@@ -394,7 +397,7 @@ const NodeTrafficQuota = memo(function NodeTrafficQuota({
           <span>剩余流量</span>
           <strong className="traffic-quota-remain">{remainingLabel}</strong>
         </span>
-        <span className="traffic-quota-usage">{detail}</span>
+        <span className="traffic-quota-usage">{detail}{resetLabel ? ` · ${resetLabel}` : ""}</span>
       </div>
       <div className="traffic-quota-track" aria-hidden>
         {TRAFFIC_QUOTA_SEGMENT_COLORS.map((color, i) => {

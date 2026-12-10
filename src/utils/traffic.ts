@@ -5,6 +5,8 @@ export interface TrafficDisplay {
   remainingLabel: string;
   detail: string;
   typeLabel: string;
+  /** 流量重置倒计时文案，如“剩余 12 天”；无重置日时为空串 */
+  resetLabel: string;
 }
 
 function nonNegative(value: number): number {
@@ -72,4 +74,41 @@ export function trafficTypeLabel(type: string | null | undefined): string {
     default:
       return "上下取大";
   }
+}
+
+export interface TrafficReset {
+  /** 下次重置时刻（UTC 00:00）；无重置日时为 null */
+  nextReset: Date | null;
+  /** 剩余整天数（向上取整）；无重置日时为 null */
+  daysLeft: number | null;
+  /** 显示文案，如“剩余 12 天”；无重置日时为空串 */
+  label: string;
+}
+
+const MS_PER_DAY = 86_400_000;
+
+/**
+ * 流量重置倒计时：流量按 reset_day 在每月 UTC 00:00（北京时间 08:00）清零，
+ * 与 agent 侧的月累计口径一致。reset_day 缺失/为 0 时不显示。
+ * 剩余天数向上取整：重置当天 08:00（北京）前算 1 天，过后滚到下个周期。
+ * reset_day 为 29–31 时遇小月按当月最后一天算。
+ */
+export function resolveTrafficReset(
+  resetDay: number | null | undefined,
+  now: Date = new Date(),
+): TrafficReset {
+  const empty: TrafficReset = { nextReset: null, daysLeft: null, label: "" };
+  const day = Math.floor(Number(resetDay) || 0);
+  if (day < 1 || day > 31) return empty;
+  const daysInMonth = (year: number, month: number): number =>
+    new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth();
+  let next = new Date(Date.UTC(year, month, Math.min(day, daysInMonth(year, month))));
+  if (next.getTime() <= now.getTime()) {
+    const nextMonth = month + 1;
+    next = new Date(Date.UTC(year, nextMonth, Math.min(day, daysInMonth(year, nextMonth))));
+  }
+  const daysLeft = Math.ceil((next.getTime() - now.getTime()) / MS_PER_DAY);
+  return { nextReset: next, daysLeft, label: `剩余 ${daysLeft} 天` };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTrafficUsed, resolveTrafficUsage, trafficTypeLabel } from "@/utils/traffic";
+import { computeTrafficUsed, resolveTrafficReset, resolveTrafficUsage, trafficTypeLabel } from "@/utils/traffic";
 
 describe("computeTrafficUsed", () => {
   it("reduces up/down per type", () => {
@@ -71,5 +71,64 @@ describe("trafficTypeLabel", () => {
   it("falls back to max label for empty/unknown", () => {
     expect(trafficTypeLabel("")).toBe("上下取大");
     expect(trafficTypeLabel(undefined)).toBe("上下取大");
+  });
+});
+
+describe("resolveTrafficReset", () => {
+  // 全部用 UTC 固定时间，口径：每月 reset_day 的 UTC 00:00（北京时间 08:00）清零。
+  it("counts whole days up to the next reset (ceil)", () => {
+    const now = new Date("2026-12-10T02:14:00Z");
+    expect(resolveTrafficReset(22, now)).toMatchObject({
+      daysLeft: 12,
+      label: "剩余 12 天",
+    });
+    expect(resolveTrafficReset(17, now)).toMatchObject({
+      daysLeft: 7,
+      label: "剩余 7 天",
+    });
+    expect(resolveTrafficReset(22, now).nextReset?.toISOString()).toBe(
+      "2026-12-22T00:00:00.000Z",
+    );
+  });
+
+  it("is 1 day on reset day before the 08:00 Beijing flip", () => {
+    expect(
+      resolveTrafficReset(22, new Date("2026-12-21T23:00:00Z")),
+    ).toMatchObject({ daysLeft: 1, label: "剩余 1 天" });
+  });
+
+  it("rolls to next month once the reset moment has passed", () => {
+    const result = resolveTrafficReset(22, new Date("2026-12-22T01:00:00Z"));
+    expect(result.daysLeft).toBe(31);
+    expect(result.nextReset?.toISOString()).toBe("2027-01-22T00:00:00.000Z");
+  });
+
+  it("rolls over the year boundary", () => {
+    expect(resolveTrafficReset(1, new Date("2026-12-31T00:00:00Z"))).toMatchObject({
+      daysLeft: 1,
+      label: "剩余 1 天",
+    });
+    expect(resolveTrafficReset(5, new Date("2026-12-30T00:00:00Z"))).toMatchObject({
+      daysLeft: 6,
+      label: "剩余 6 天",
+    });
+  });
+
+  it("clamps day 31 to the last day of a short month", () => {
+    // 2026 年 2 月只有 28 天。
+    expect(resolveTrafficReset(31, new Date("2026-02-10T00:00:00Z"))).toMatchObject({
+      daysLeft: 18,
+      label: "剩余 18 天",
+    });
+  });
+
+  it("returns empty when there is no reset day", () => {
+    for (const resetDay of [0, undefined, null, 32]) {
+      expect(resolveTrafficReset(resetDay, new Date("2026-12-10T00:00:00Z"))).toEqual({
+        nextReset: null,
+        daysLeft: null,
+        label: "",
+      });
+    }
   });
 });

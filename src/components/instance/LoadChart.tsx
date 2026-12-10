@@ -32,6 +32,7 @@ import {
   mergeHistoryWithLivePoints,
 } from "./chartData";
 import { formatByteRateLabel, formatBytes, formatTrafficRateLabel } from "@/utils/format";
+import { resolveTrafficReset } from "@/utils/traffic";
 import { historyChartRangeSeconds } from "@/utils/historyRange";
 import { resolveLoadRecordTotals } from "@/utils/loadMetrics";
 import { usePreferences } from "@/hooks/usePreferences";
@@ -506,6 +507,8 @@ export function LoadChart({
   // 发生的事（比如跑一次测速）在图上根本不会出现（站长 2026-09-21 反馈，内置主题是接着画的）。
   const node = useNodeMetrics(uuid, active);
   const meta = useNodeMeta(uuid);
+  // 流量重置倒计时：和首页卡片、信息面板同一口径。
+  const trafficResetLabel = resolveTrafficReset(meta?.traffic_reset_day).label;
   const { resolvedAppearance } = usePreferences();
   const [realtimePoints, setRealtimePoints] = useState<ChartPoint[]>([]);
   /** 收到的全部实时样本。实时档每来一个就提交画上去；历史档按 {@link liveCommitIntervalMs} 攒着提交。 */
@@ -818,7 +821,7 @@ export function LoadChart({
           // 本计费周期的上下行（按重置日清零），和信息面板、首页卡片同一口径。历史行里没有这个值
           // （net_total_* 后端不存、恒为 0），没有实时数据时就留「—」，不拿 0 充数。
           note={
-            <span className="instance-overview-multi" title="本期流量（按重置日清零）">
+            <span className="instance-overview-multi" title={`本期流量（按重置日清零${trafficResetLabel ? ` · ${trafficResetLabel}` : ""}）`}>
               <span className="inline-flex items-center gap-1"><ArrowDown size={11} />{node ? formatBytes(node.trafficDownMonthly) : "—"}</span>
               <span className="inline-flex items-center gap-1"><ArrowUp size={11} />{node ? formatBytes(node.trafficUpMonthly) : "—"}</span>
             </span>
