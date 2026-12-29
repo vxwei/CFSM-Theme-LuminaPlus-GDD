@@ -99,6 +99,7 @@
 
 /* ── 节点列:[旗+名/标签 文本块] + OS 图标(钉右缘、竖直居中,与卡片一样) ── */
 .node-list-node {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -382,4 +383,18 @@
   align-self: center;
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+/* 列表里购买链接钉在节点列右缘、整行垂直居中，与右边系统列（图标+Debian 13）对齐；
+   文本块预留链接宽度，名称/标签不会钻到链接下面。 */
+.node-list-node-text.has-aff-link {
+  padding-right: 56px;
+}
+
+.node-list-node .node-list-aff-link {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 0;
 }

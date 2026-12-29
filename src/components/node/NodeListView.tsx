@@ -289,7 +289,7 @@ const NodeRow = memo(function NodeRow({ uuid }: { uuid: string }) {
       aria-label={rowLabel}
     >
       <div className="node-list-cell node-list-node">
-        <div className="node-list-node-text">
+        <div className={node.affLink ? "node-list-node-text has-aff-link" : "node-list-node-text"}>
           <div className="node-list-node-head">
             <Flag region={node.region} size={14} />
             <span className="node-list-name" title={node.name}>
