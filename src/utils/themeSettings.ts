@@ -89,7 +89,7 @@ export interface ResolvedThemeSettings {
 export const DEFAULT_THEME_SETTINGS: ResolvedThemeSettings = {
   defaultAppearance: "system",
   desktopNodeViewMode: "large",
-  mobileNodeViewMode: "compact",
+  mobileNodeViewMode: "mini",
   enableAdminButton: true,
   showPingChart: true,
   homepagePingBindings: {},
@@ -181,10 +181,11 @@ export function isNodeViewMode(value: unknown): value is NodeViewMode {
 function normalizeNodeViewMode(
   value: unknown,
   fallback: NodeViewMode,
+  unknownFallback: NodeViewMode = "compact",
 ): NodeViewMode {
   if (isNodeViewMode(value)) return value;
-  // 未知旧字符串统一落到小卡，避免升级后出现无选中项。
-  return typeof value === "string" && value.length > 0 ? "compact" : fallback;
+  // 未知旧字符串落到该端的兜底档（桌面小卡、手机迷你），避免升级后出现无选中项。
+  return typeof value === "string" && value.length > 0 ? unknownFallback : fallback;
 }
 
 // 列表档仅桌面可用(见 useViewMode 的 MOBILE_VIEW_MODES)。移动端即便配置里存了 "list"
@@ -193,7 +194,7 @@ function normalizeMobileNodeViewMode(
   value: unknown,
   fallback: NodeViewMode,
 ): NodeViewMode {
-  const mode = normalizeNodeViewMode(value, fallback);
+  const mode = normalizeNodeViewMode(value, fallback, "mini");
   return mode === "list" ? fallback : mode;
 }
 
