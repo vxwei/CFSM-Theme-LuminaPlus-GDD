@@ -5,28 +5,29 @@
    重新声明 token、把写在 <html> 上的自定义配色覆盖给“盖住”（大卡文字/图标曾因此不生效）。 */
 :root,
 :root[data-appearance="light"] {
-  --bg-0: #f4f4f5;
+  /* 暖米白（2026-12-29 GDD 定版）：背景米灰、卡片米白，避免纯白刺眼。 */
+  --bg-0: #e9e1d2;
 
-  --surface: #ffffff;
-  --surface-elev: #ffffff;
-  --surface-sunken: #f4f4f5;
+  --surface: #faf5ec;
+  --surface-elev: #f5efe2;
+  --surface-sunken: #e2d8c4;
 
-  --border: rgba(24, 24, 27, 0.08);
-  --border-subtle: rgba(24, 24, 27, 0.06);
-  --border-strong: rgba(24, 24, 27, 0.13);
-  --hairline: rgba(24, 24, 27, 0.08);
+  --border: rgba(87, 72, 52, 0.17);
+  --border-subtle: rgba(87, 72, 52, 0.11);
+  --border-strong: rgba(87, 72, 52, 0.26);
+  --hairline: rgba(87, 72, 52, 0.13);
 
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  --text-tertiary: #71717a;
+  --text-primary: #292524;
+  --text-secondary: #57534e;
+  --text-tertiary: #7a7268;
   --text-on-strong: #ffffff;
 
-  --fill-secondary: rgba(24, 24, 27, 0.1);
-  --fill-tertiary: rgba(24, 24, 27, 0.05);
+  --fill-secondary: rgba(96, 80, 58, 0.13);
+  --fill-tertiary: rgba(96, 80, 58, 0.07);
 
-  --hover-bg: #f4f4f5;
+  --hover-bg: #f1eadd;
 
-  --progress-bg: #e4e4e7;
+  --progress-bg: #dcd0ba;
   --progress-cpu: #3b82f6;
   --progress-memory: #8b5cf6;
   --progress-swap: #6366f1;
@@ -40,41 +41,41 @@
      OKLCH 需 2023+ 浏览器,与主题 color-mix() 的基线一致。 */
   --traffic-heat-spectrum: linear-gradient(
     to right in oklch,
-    oklch(0.72 0.16 150) 0%,
-    oklch(0.72 0.16 150) 10%,
-    oklch(0.8 0.18 128) 28%,
-    oklch(0.86 0.18 110) 44%,
-    oklch(0.8 0.18 85) 58%,
-    oklch(0.72 0.19 62) 72%,
-    oklch(0.65 0.21 40) 86%,
-    oklch(0.6 0.22 27) 100%
+    oklch(0.7 0.11 150) 0%,
+    oklch(0.7 0.11 150) 10%,
+    oklch(0.78 0.12 128) 28%,
+    oklch(0.82 0.12 110) 44%,
+    oklch(0.78 0.12 85) 58%,
+    oklch(0.7 0.13 62) 72%,
+    oklch(0.63 0.14 40) 86%,
+    oklch(0.58 0.15 27) 100%
   );
 
-  --status-success: #2f9e65;
-  --status-warning: #e9a23b;
-  --status-error: #dc2626;
+  --status-success: #35875c;
+  --status-warning: #c98f33;
+  --status-error: #c94f45;
   --status-info: #3b82f6;
   /* 延迟状态阶梯：绿 → 黄绿 → 偏黄绿 → 暖金黄 → 红，避免高延迟档突兀跳橙。 */
-  --latency-excellent: #2fc66e;
-  --latency-good: #9fe339;
-  --latency-moderate: #cbd83a;
-  --latency-elevated: #e2a928;
-  --latency-critical: #dc2626;
+  --latency-excellent: #3aa26a;
+  --latency-good: #93b84e;
+  --latency-moderate: #b3b04c;
+  --latency-elevated: #c99635;
+  --latency-critical: #c94f45;
   /* 品牌强调色,Spinner 转动弧、ThemeManage 复选框等引用。 */
   --accent-500: #3b82f6;
   /* 品牌深调:比 --accent-500 更沉、微偏靛,只用于主 CTA / 报头 / 激活态渐变的暗端,
      让品牌蓝有「azure→indigo」的体积感而非一块平涂色。数据色(--progress-cpu 等)不受影响。 */
   --accent-strong: #2f5be0;
   /* 速率热力三档(GDD 定版):KB/s 及以下 绿 → MB/s 橙 → GB/s 及以上 红;速率永不以 B/s 显示(见 formatByteRate)。 */
-  --speed-idle: #3aa76a;
-  --speed-low: #3aa76a;
-  --speed-high: #e07a35;
-  --speed-max: #d6463d;
+  --speed-idle: #429463;
+  --speed-low: #429463;
+  --speed-high: #cb7a3e;
+  --speed-max: #c2544a;
   /* 流量上/下行方向色（图标、出站/入站箭头） */
   --traffic-up: #3b82f6;
-  --traffic-down: #2f9e65;
-  --status-online: #2f9e65;
-  --status-offline: #dc2626;
+  --traffic-down: #35875c;
+  --status-online: #35875c;
+  --status-offline: #c94f45;
 
   --tag-red-bg: #fee2e2;
   --tag-red-fg: #b91c1c;
@@ -200,3 +201,13 @@
 [data-tag=""] {
   --tag-bg: var(--tag-gray-bg);
   --tag-fg: var(--tag-gray-fg);}
+
+/* 浅色暖米白下给卡片一点暖色层次，深色保持无阴影。 */
+:root[data-appearance="light"] .server-card,
+:root[data-appearance="light"] .compact-node-card,
+:root[data-appearance="light"] .mini-node-card,
+:root[data-appearance="light"] .overview-card {
+  box-shadow:
+    0 1px 2px rgba(68, 52, 30, 0.06),
+    0 10px 26px -20px rgba(68, 52, 30, 0.4);
+}
