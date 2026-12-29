@@ -325,6 +325,7 @@ export function toNodeInfo(server: CfsmServer): NodeInfo {
     public_remark: "",
     // 后台 servers.aff_link：有值才在卡片里渲染购买链接行。
     affLink: server.aff_link,
+    providerUrl: server.provider_url,
     traffic_limit: parseTrafficLimitBytes(server.traffic_limit),
     traffic_limit_type: normalizeTrafficCalcType(server.traffic_calc_type),
     traffic_reset_day: server.reset_day,

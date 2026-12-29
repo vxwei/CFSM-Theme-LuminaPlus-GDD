@@ -57,7 +57,7 @@ function MiniHeader({
       <Link to={detailHref} className="mini-node-title" title={node.name}>
         {node.name}
       </Link>
-      <ProviderIcon affLink={node.affLink} size={14} />
+      <ProviderIcon affLink={node.affLink} providerUrl={node.providerUrl} size={14} />
       {/* 只是个图标：整块头部都能点进详情（见 useNodeDetailClick），这里不再单独做链接。 */}
       <span
         className="mini-node-os"

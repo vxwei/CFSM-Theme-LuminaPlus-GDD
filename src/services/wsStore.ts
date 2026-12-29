@@ -332,6 +332,8 @@ function shallowEqualNodeInfo(a: NodeInfo, b: NodeInfo) {
     a.currency === b.currency &&
     a.expired_at === b.expired_at &&
     a.tags === b.tags &&
+    a.affLink === b.affLink &&
+    a.providerUrl === b.providerUrl &&
     a.traffic_limit === b.traffic_limit &&
     a.traffic_limit_type === b.traffic_limit_type &&
     a.traffic_reset_day === b.traffic_reset_day &&

@@ -87,6 +87,7 @@ export const CfsmServerSchema = z
     server_group: looseString.default(""),
     tags: looseString.default(""),
     aff_link: looseString.default(""),
+    provider_url: looseString.default(""),
     price: looseString.default(""),
     billing_cycle: looseString.default(""),
     auto_renewal: looseString.default(""),
@@ -362,6 +363,8 @@ export interface NodeInfo {
   public_remark: string;
   /** 后台填的购买链接（AFF）；空字符串表示不显示。 */
   affLink: string;
+  /** 后台填的提供商网址，只用来取网站图标；空字符串表示回退到购买链接域名。 */
+  providerUrl: string;
   /** 流量配额，字节；0 表示不限。 */
   traffic_limit: number;
   /** 归一化后的配额口径：sum / up / down / max。 */
