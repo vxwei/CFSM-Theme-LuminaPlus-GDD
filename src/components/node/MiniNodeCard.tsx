@@ -14,6 +14,7 @@ import {
 import { clsx } from "clsx";
 import { Flag } from "@/components/ui/Flag";
 import { AffLinkRow } from "./AffLinkRow";
+import { ProviderIcon } from "./ProviderIcon";
 import { OsLogo } from "@/components/ui/OsLogo";
 import { IpStackBadges } from "./IpStackBadges";
 import { NodeCardHead } from "./NodeCardHead";
@@ -56,6 +57,7 @@ function MiniHeader({
       <Link to={detailHref} className="mini-node-title" title={node.name}>
         {node.name}
       </Link>
+      <ProviderIcon affLink={node.affLink} size={14} />
       {/* 只是个图标：整块头部都能点进详情（见 useNodeDetailClick），这里不再单独做链接。 */}
       <span
         className="mini-node-os"

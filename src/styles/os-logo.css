@@ -6,3 +6,13 @@
   object-fit: contain;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.16));
 }
+
+/* 提供商 favicon：跟在系统图标前面，尺寸与系统图标一致。 */
+.provider-icon {
+  display: block;
+  width: var(--provider-icon-size);
+  height: var(--provider-icon-size);
+  flex: 0 0 auto;
+  border-radius: 3px;
+  object-fit: contain;
+}

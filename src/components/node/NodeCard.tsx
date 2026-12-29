@@ -39,6 +39,7 @@ import {
 } from "./nodeCardShared";
 import { IpStackBadges } from "./IpStackBadges";
 import { AffLinkRow } from "./AffLinkRow";
+import { ProviderIcon } from "./ProviderIcon";
 import { nodeDetailPath, useNodeDetailClick } from "./useNodeDetailClick";
 import { HealthBucketTooltip } from "./HealthBucketTooltip";
 import { MultiPingStatus } from "./MultiPingStatus";
@@ -228,6 +229,7 @@ function NodeCardHeader({
         )}
       </div>
       <div className="server-card-actions">
+        <ProviderIcon affLink={node.affLink} size={15} />
         {/* 只是个图标：整块头部都能点进详情（见 useNodeDetailClick），这里不再单独做链接。 */}
         <span
           className="server-card-detail-link"

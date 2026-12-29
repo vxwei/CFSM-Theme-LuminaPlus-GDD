@@ -18,6 +18,7 @@ import {
 import { clsx } from "clsx";
 import { Flag } from "@/components/ui/Flag";
 import { AffLinkRow } from "./AffLinkRow";
+import { ProviderIcon } from "./ProviderIcon";
 import { OsLogo } from "@/components/ui/OsLogo";
 import { useNodeCardModel } from "@/hooks/useNodeCardModel";
 import { HOMEPAGE_PING_BUCKET_COUNT } from "@/hooks/usePingOverview";
@@ -375,6 +376,7 @@ function CompactNodeHeader({
         </div>
       </div>
       <div className="compact-node-actions">
+        <ProviderIcon affLink={node.affLink} size={15} />
         {/* 只是个图标：整块头部都能点进详情（见 useNodeDetailClick），这里不再单独做链接。 */}
         <span
           className="compact-node-detail-link"

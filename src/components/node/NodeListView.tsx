@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, CircleDollarSign } from "lucide-react";
 import { clsx } from "clsx";
 import { Flag } from "@/components/ui/Flag";
 import { AffLinkRow } from "./AffLinkRow";
+import { ProviderIcon } from "./ProviderIcon";
 import { OsLogo } from "@/components/ui/OsLogo";
 import { useNodeCardModel } from "@/hooks/useNodeCardModel";
 import { usePreferences } from "@/hooks/usePreferences";
@@ -320,6 +321,7 @@ const NodeRow = memo(function NodeRow({ uuid }: { uuid: string }) {
       </div>
 
       <div className="node-list-cell col-os">
+        <ProviderIcon affLink={node.affLink} size={16} />
         <OsLogo value={node.os} size={16} />
         <span className="node-list-os-name" title={node.os || osName}>
           {formatOsLabel(osName, node.os)}
