@@ -12,7 +12,6 @@ import {
   Unplug,
   Calendar,
   RefreshCw,
-  CircleDollarSign,
   Database,
   Network,
 } from "lucide-react";
@@ -589,7 +588,6 @@ function FooterPriceChip({ renewalPrice, titled }: { renewalPrice: string; title
       className="dstatus-price-chip"
       title={titled ? `续费价格 ${renewalPrice}` : undefined}
     >
-      <CircleDollarSign size={12} strokeWidth={2.2} />
       {renewalPrice}
     </span>
   );

@@ -143,16 +143,15 @@
   gap: 6px;
 }
 
-/* V4/V6 双栈标识药丸：仅字样（不显示真实 IP）。data-tag="green" 复用绿色标签的 token，与标签统一 */
+/* V4/V6 双栈标识：仅字样（不显示真实 IP），纯文字无背景无边框。 */
 .ip-stack-badge {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   height: 22px;
-  padding: 0 0.5rem;
-  border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--tag-fg) 14%, transparent);
-  background: var(--tag-bg);
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--tag-fg);
   font-size: 10.5px;
   font-weight: 700;
@@ -628,25 +627,16 @@
   min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  /* 先 rgba() 兜底、后 color-mix() 覆盖:不支持 color-mix() 的浏览器(老 WebKit)
-     仍得到可读的绿色 pill,现代浏览器则用主题自适应的 mix。 */
-  border: 1px solid rgba(47, 158, 101, 0.22);
-  border: 1px solid color-mix(in srgb, var(--status-success) 18%, transparent);
-  border-radius: 8px;
-  background: rgba(47, 158, 101, 0.1);
-  background: color-mix(in srgb, var(--status-success) 10%, var(--surface-elev));
+  /* 纯文字：无背景、无边框、无圆形图标。 */
+  border: 0;
+  background: transparent;
   color: var(--status-success);
-  padding: 0.38rem 0.62rem;
+  padding: 0;
   font-size: 11px;
   line-height: 1.15;
   font-weight: 720;
   white-space: nowrap;
   overflow: hidden;
-}
-
-.dstatus-price-chip svg {
-  flex: 0 0 auto;
 }
 
 @media (max-width: 720px) {

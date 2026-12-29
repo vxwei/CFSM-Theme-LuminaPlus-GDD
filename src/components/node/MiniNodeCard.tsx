@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
   ArrowDown,
   ArrowUp,
-  CircleDollarSign,
   Clock3,
   Cpu,
   Gauge,
@@ -91,7 +90,6 @@ function MiniChips({
     <div className="mini-node-chip-row" data-detail-click="off">
       {renewalPrice && (
         <span className="mini-node-price-tag" title={`续费价格 ${renewalPrice}`}>
-          <CircleDollarSign size={11} strokeWidth={2.2} />
           {renewalPrice}
         </span>
       )}

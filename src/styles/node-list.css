@@ -173,11 +173,15 @@
 }
 
 /* 列表档标签比卡片略小,一行密集排列更耐看。 */
-.node-list-chips .dstatus-tag-chip,
-.node-list-chips .dstatus-price-chip {
+.node-list-chips .dstatus-tag-chip {
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 6px;
+}
+
+.node-list-chips .dstatus-price-chip {
+  font-size: 10px;
+  padding: 0;
 }
 
 /* ── 指标格:数值 + 细 canvas 条 ── */

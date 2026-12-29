@@ -1,6 +1,6 @@
 import { memo, useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUp, CircleDollarSign } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { clsx } from "clsx";
 import { Flag } from "@/components/ui/Flag";
 import { AffLinkRow } from "./AffLinkRow";
@@ -300,7 +300,6 @@ const NodeRow = memo(function NodeRow({ uuid }: { uuid: string }) {
             <div className="node-list-chips" title={footerTags.length > 0 ? joinTagTitle(footerTags) : undefined}>
               {renewalPrice && (
                 <span className="dstatus-price-chip">
-                  <CircleDollarSign size={12} strokeWidth={2.2} />
                   {renewalPrice}
                 </span>
               )}
