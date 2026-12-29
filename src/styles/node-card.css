@@ -55,7 +55,12 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 6px;
+  /* 系统图标在 30px 盒子里居中，左右各有 7.5px 空白；这里不再叠加 gap，
+     让「价格—提供商图标」与「提供商图标—系统图标」的视觉间隔都约 8px 等距。 */
+  gap: 0;
+}
+.server-card-actions .provider-icon {
+  margin-right: 1px;
 }
 
 .server-card-title-block {
