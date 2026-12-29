@@ -98,6 +98,7 @@ export function toWebSocketBase(base: string): string {
  */
 export function hostAssetUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (typeof window === "undefined") return normalized;
   const base = getPrimaryApiBase();
   if (!base || base === stripTrailingSlash(window.location.origin)) return normalized;
   return `${base}${normalized}`;

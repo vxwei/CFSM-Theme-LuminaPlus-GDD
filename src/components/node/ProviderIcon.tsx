@@ -1,4 +1,5 @@
 import { memo, useState } from "react";
+import { hostAssetUrl } from "@/services/cfsm/config";
 
 /**
  * 提供商网站图标：放在系统图标前面，只展示、不做跳转。
@@ -6,8 +7,9 @@ import { memo, useState } from "react";
  * 没填时回退到购买链接（aff_link）的域名。
  * 两者都没填、链接不合法、或图标加载失败时直接不渲染，不占位。
  *
- * 只取域名根目录的 /favicon.ico，不走第三方图标服务
- * （Google/DuckDuckGo 的图标接口在国内不一定能打开）。
+ * 图标经后端 /api/provider-icon 代取后同源返回：面板 CSP 的 img-src
+ * 只放行同源等少数域名，浏览器直连商家域名取 favicon 会被拦。
+ * 不走第三方图标服务（Google/DuckDuckGo 的接口在国内不一定能打开）。
  */
 export function providerFavicon(
   providerUrl?: string | null,
@@ -17,14 +19,19 @@ export function providerFavicon(
   if (!raw) return null;
   // 后台允许直接填域名，这里同样兜底补 https://。
   const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  let hostname: string;
   try {
     const url = new URL(withScheme);
     if (url.protocol !== "http:" && url.protocol !== "https:") return null;
     if (!url.hostname) return null;
-    return { src: `${url.origin}/favicon.ico`, hostname: url.hostname };
+    hostname = url.hostname;
   } catch {
     return null;
   }
+  return {
+    src: hostAssetUrl(`/api/provider-icon?host=${encodeURIComponent(hostname)}`),
+    hostname,
+  };
 }
 
 export const ProviderIcon = memo(function ProviderIcon({

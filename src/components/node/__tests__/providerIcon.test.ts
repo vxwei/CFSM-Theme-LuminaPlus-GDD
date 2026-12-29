@@ -6,25 +6,25 @@ describe("providerFavicon", () => {
     expect(
       providerFavicon("https://www.oracle.com/cloud/", "https://aff.example.com/?a=1"),
     ).toEqual({
-      src: "https://www.oracle.com/favicon.ico",
+      src: "/api/provider-icon?host=www.oracle.com",
       hostname: "www.oracle.com",
     });
   });
 
   it("falls back to the purchase link origin when no provider website is set", () => {
     expect(providerFavicon("", "https://www.example.com/aff.php?aff=123")).toEqual({
-      src: "https://www.example.com/favicon.ico",
+      src: "/api/provider-icon?host=www.example.com",
       hostname: "www.example.com",
     });
     expect(providerFavicon(null, "http://example.com:8080/order")).toEqual({
-      src: "http://example.com:8080/favicon.ico",
+      src: "/api/provider-icon?host=example.com",
       hostname: "example.com",
     });
   });
 
   it("accepts a bare domain for the provider website", () => {
     expect(providerFavicon("oracle.com")).toEqual({
-      src: "https://oracle.com/favicon.ico",
+      src: "/api/provider-icon?host=oracle.com",
       hostname: "oracle.com",
     });
   });
